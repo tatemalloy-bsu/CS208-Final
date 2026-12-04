@@ -10,4 +10,7 @@ block content
     textarea#message
     button(type='submit') Post
   h2 What our customers are saying
-  p Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+  each comment in comments
+    article
+      p= comment.name
+      p= comment.message

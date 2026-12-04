@@ -59,7 +59,13 @@ router.get('/menu', function (req, res) {
 
 /* GET comments page. */
 router.get('/comments', function (req, res) {
-  res.render('comments', { title: 'Comments' });
+  req.db.query('SELECT * FROM comments ORDER BY id DESC;', (err, results) => {
+    if (err) {
+      console.error('Error loading comments:', err);
+      return res.status(500).send('Sorry, comments could not be loaded right now.');
+    }
+    res.render('comments', { title: 'Comments', comments: results });
+  });
 });
 
 
