@@ -13,4 +13,5 @@ block content
   each comment in comments
     article
       p= comment.name
+      time= comment.created_at.toLocaleString('en-US', { timeZone: 'America/Denver' })
       p= comment.message
