@@ -69,4 +69,35 @@ router.get('/comments', function (req, res) {
 });
 
 
+/* Function to clean input text to prevent XSS attacks. */
+function clean(text) {
+  return String(text || '').replace(/<[^>]*>/g, '').trim();
+}
+
+
+/* POST comment submission. */
+router.post('/comments', function (req, res) {
+  const name = clean(req.body.name);
+  const message = clean(req.body.message);
+
+  if (!name || !message) {
+    return res.status(400).json({ error: 'Please enter your name and a comment.' });
+  }
+  if (name.length > 50) {
+    return res.status(400).json({ error: 'Your name can be up to 50 characters.' });
+  }
+  if (message.length > 500) {
+    return res.status(400).json({ error: 'Comments can be up to 500 characters.' });
+  }
+
+  req.db.query('INSERT INTO comments (name, message) VALUES (?, ?);', [name, message], (err) => {
+    if (err) {
+      console.error('Error saving comment:', err);
+      return res.status(500).json({ error: 'Your comment could not be saved. Please try again later.' });
+    }
+    res.status(201).json({ ok: true });
+  });
+});
+
+
 module.exports = router;
