@@ -9,7 +9,7 @@ router.get('/', function(req, res, next){
         console.error('Error fetching todos:', err);
         return res.status(500).send('Error fetching todos');
       }
-      res.render('index', { title: 'My Simple TODO', todos: results });
+      res.render('index', { title: 'Auburn Games', todos: results });
     });
   } catch (error) {
     console.error('Error fetching items:', error);
@@ -17,6 +17,7 @@ router.get('/', function(req, res, next){
   }
 });
 
+/* POST create todo. */
 router.post('/create', function (req, res, next) {
     const { task } = req.body;
     try {
@@ -35,6 +36,7 @@ router.post('/create', function (req, res, next) {
     }
 });
 
+/* POST delete todo. */
 router.post('/delete', function (req, res, next) {
     const { id } = req.body;
     try {
@@ -52,5 +54,14 @@ router.post('/delete', function (req, res, next) {
         res.status(500).send('Error deleting todo:');
     }
 });
+
+
+
+/* GET about page. */
+router.get('/about', function (req, res) {
+  res.render('about', { title: 'About Us' });
+});
+
+
 
 module.exports = router;
