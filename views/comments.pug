@@ -1,0 +1,13 @@
+extends layout
+
+block content
+  h1 Comments
+  h2 Leave a comment
+  form#comment-form
+    label(for='name') Name
+    input#name(type='text')
+    label(for='message') Comment
+    textarea#message
+    button(type='submit') Post
+  h2 What our customers are saying
+  p Lorem ipsum dolor sit amet, consectetur adipiscing elit.

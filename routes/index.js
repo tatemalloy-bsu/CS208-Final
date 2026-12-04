@@ -57,5 +57,10 @@ router.get('/menu', function (req, res) {
   res.render('menu', { title: 'Menu' });
 });
 
+/* GET comments page. */
+router.get('/comments', function (req, res) {
+  res.render('comments', { title: 'Comments' });
+});
+
 
 module.exports = router;
