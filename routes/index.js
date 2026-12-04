@@ -63,5 +63,10 @@ router.get('/about', function (req, res) {
 });
 
 
+/* GET menu page. */
+router.get('/menu', function (req, res) {
+  res.render('menu', { title: 'Menu' });
+});
+
 
 module.exports = router;
