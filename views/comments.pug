@@ -8,6 +8,7 @@ block content
     input#name(type='text')
     label(for='message') Comment
     textarea#message
+    p#form-status(role='status')
     button(type='submit') Post
   h2 What our customers are saying
   each comment in comments
@@ -15,3 +16,6 @@ block content
       p= comment.name
       time= comment.created_at.toLocaleString('en-US', { timeZone: 'America/Denver' })
       p= comment.message
+
+
+  script(src='/javascripts/comments.js')
