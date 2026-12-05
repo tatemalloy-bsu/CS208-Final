@@ -59,14 +59,28 @@ router.get('/menu', function (req, res) {
 
 /* GET comments page. */
 router.get('/comments', function (req, res) {
-  req.db.query('SELECT * FROM comments ORDER BY id DESC;', (err, results) => {
+  const page = Math.max(1, parseInt(req.query.page) || 1);
+  const offset = (page - 1) * 10;
+
+  req.db.query('SELECT COUNT(*) AS total FROM comments;', (err, countRows) => {
     if (err) {
-      console.error('Error loading comments:', err);
+      console.error('Error counting comments:', err);
       return res.status(500).send('Sorry, comments could not be loaded right now.');
     }
-    res.render('comments', { title: 'Comments', comments: results });
+    const totalPages = Math.max(1, Math.ceil(countRows[0].total / 10));
+
+    req.db.query('SELECT * FROM comments ORDER BY id DESC LIMIT 10 OFFSET ?;', [offset], (err, results) => {
+      if (err) {
+        console.error('Error loading comments:', err);
+        return res.status(500).send('Sorry, comments could not be loaded right now.');
+      }
+      res.render('comments', { title: 'Comments', comments: results, page: page, totalPages: totalPages });
+    });
   });
 });
+
+
+
 
 
 /* Function to clean input text to prevent XSS attacks. */
