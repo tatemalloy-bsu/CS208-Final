@@ -1,7 +1,14 @@
 header {
   background: var(--dark-green);
   border-bottom: 3px solid var(--saffron);
-  padding: 1rem;
+  padding: 1rem 0;
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -27,4 +34,21 @@ header nav a {
 header nav a:hover {
   text-decoration: underline;
   text-decoration-color: var(--saffron);
+}
+
+
+
+
+
+
+
+
+
+/* ===== Responsive ===== */
+/* On larger screens, make the header a row with space between the logo and nav links */
+@media (min-width: 700px) {
+  .header-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
 }

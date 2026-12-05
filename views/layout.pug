@@ -8,14 +8,16 @@ html(lang='en')
     
   body
     header
-      a(href='/')
-        img(src='/images/logo.png', alt='Downtown Donuts home')
-      nav
-        a(href='/') Home
-        a(href='/about') About Us
-        a(href='/menu') Menu
-        a(href='/comments') Comments
+      .header-inner
+        a(href='/')
+          img(src='/images/logo.png', alt='Downtown Donuts home')
+        nav
+          a(href='/') Home
+          a(href='/about') About Us
+          a(href='/menu') Menu
+          a(href='/comments') Comments
     main
       block content
     footer
       p Downtown Donuts -- Family-owned since 1992
+  
