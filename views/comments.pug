@@ -17,7 +17,7 @@ block content
       time= comment.created_at.toLocaleString('en-US', { timeZone: 'America/Denver' })
       p= comment.message
 
-  nav(aria-label='Comment pages')
+  nav.pagination(aria-label='Comment pages')
     if page > 1
       a(href='/comments?page=' + (page - 1)) Previous
     span Page #{page} of #{totalPages}

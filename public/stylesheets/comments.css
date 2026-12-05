@@ -1,0 +1,51 @@
+/* ===== Form ===== */
+#comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 500px;
+}
+
+#comment-form input,
+#comment-form textarea {
+  font: inherit;
+  padding: 0.5rem;
+  background: var(--seasalt);
+  border: 1px solid var(--cool-gray);
+  border-radius: 8px;
+}
+
+#comment-form button {
+  align-self: flex-start;
+}
+
+
+/* ===== Cards ===== */
+article {
+  border: 1px solid var(--cool-gray);
+  border-left: 4px solid var(--saffron);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+article p {
+  margin: 0.25rem 0;
+}
+
+article time {
+  font-size: 0.875rem;
+}
+
+article p:last-child {
+  font-style: italic;
+}
+
+
+/* ===== Pages ===== */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}

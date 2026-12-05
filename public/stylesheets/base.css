@@ -1,0 +1,37 @@
+/* this gets applied to every page, so we can set some global styles here */ 
+
+:root {
+  --dark-green: #10291D;
+  --saffron: #F7C64A;
+  --seasalt: #F7F7F7;
+  --cool-gray: #7D7E9A;
+  --black: #000000;
+}
+
+body {
+  margin: 0;
+  background: var(--seasalt);
+  color: var(--black);
+  font-family: 'Montserrat', sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2 {
+  font-weight: normal;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+a {
+  color: var(--black);
+}

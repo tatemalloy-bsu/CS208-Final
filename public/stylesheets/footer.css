@@ -1,0 +1,7 @@
+footer {
+  background: var(--dark-green);
+  border-top: 3px solid var(--saffron);
+  color: var(--seasalt);
+  text-align: center;
+  padding: 1rem;
+}
