@@ -19,6 +19,10 @@
   align-self: flex-start;
 }
 
+#form-status {
+  margin: 0;
+}
+
 
 /* ===== Cards ===== */
 article {
