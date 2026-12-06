@@ -52,8 +52,9 @@ router.get('/comments', function (req, res) {
 
 /* POST comment submission. */
 router.post('/comments', function (req, res) {
-  const name = clean(req.body.name);
-  const message = clean(req.body.message);
+  const body = req.body || {};
+  const name = clean(body.name);
+  const message = clean(body.message);
 
   if (!name || !message) {
     return res.status(400).json({ error: 'Please enter your name and a comment.' });
