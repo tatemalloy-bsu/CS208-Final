@@ -29,8 +29,7 @@ router.get('/menu', function (req, res) {
 /* GET comments page. */
 router.get('/comments', function (req, res) {
   const PAGE_SIZE = 10;
-  const page = Math.max(1, parseInt(req.query.page) || 1);
-  const offset = (page - 1) * PAGE_SIZE;
+  const requestedPage = Math.max(1, parseInt(req.query.page) || 1);
 
   req.db.query('SELECT COUNT(*) AS total FROM comments;', (err, countRows) => {
     if (err) {
@@ -38,6 +37,8 @@ router.get('/comments', function (req, res) {
       return res.status(500).send('Sorry, comments could not be loaded right now.');
     }
     const totalPages = Math.max(1, Math.ceil(countRows[0].total / PAGE_SIZE));
+    const page = Math.min(requestedPage, totalPages);
+    const offset = (page - 1) * PAGE_SIZE;
 
     req.db.query('SELECT * FROM comments ORDER BY id DESC LIMIT ? OFFSET ?;', [PAGE_SIZE, offset], (err, results) => {
       if (err) {
